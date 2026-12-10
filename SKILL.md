@@ -1,122 +1,122 @@
 ---
 name: skill-finder
-description: 'Membantu user menemukan dan memasang skill agen saat mereka bertanya cara melakukan sesuatu atau mencari skill untuk tugas tertentu. Pakai skill ini saat user mencari fungsi yang mungkin sudah ada sebagai skill yang bisa dipasang.'
+description: 'Helps users find and install agent skills when they ask how to do something or look for a skill for a specific task. Use this skill when the user is looking for functionality that might already exist as an installable skill.'
 ---
 
 # Skill Finder
 
-Skill ini membantumu menemukan dan memasang skill dari ekosistem skill agen yang terbuka.
+This skill helps you find and install skills from the open agent-skills ecosystem.
 
-Sumber asli: `find-skills` dari vercel-labs/skills — lihat `CREDITS.md`. Versi ini ditulis bersih dalam Bahasa Indonesia, dengan alur yang sama.
+Original source: `find-skills` from vercel-labs/skills — see `CREDITS.md`. This version is written cleanly in English, following the same workflow.
 
-## Kapan pakai skill ini?
+## When to use this skill
 
-Pakai saat user:
-- Bertanya "gimana caranya X" dan X itu tugas umum yang mungkin sudah ada skill-nya
-- Bilang "cari skill buat X" atau "ada skill buat X nggak"
-- Bertanya "bisa nggak bantu X" dan X itu kemampuan khusus
-- Ingin menambah kemampuan agen
-- Mau cari tools, template, atau workflow
-- Bilang ingin dibantu di bidang tertentu (desain, testing, deployment, dan lain-lain)
+Use it when the user:
+- Asks "how do I do X" and X is a common task that might already have a skill
+- Says "find a skill for X" or "is there a skill for X"
+- Asks "can you help with X" and X is a specialized capability
+- Wants to extend the agent's capabilities
+- Wants to search for tools, templates, or workflows
+- Says they wish they had help in a specific domain (design, testing, deployment, and so on)
 
-## Apa itu Skills CLI?
+## What is the Skills CLI?
 
-Skills CLI (`npx skills`) adalah package manager untuk ekosistem skill agen. Skill adalah paket modular yang menambah kemampuan agen dengan pengetahuan, workflow, dan tools khusus.
+The Skills CLI (`npx skills`) is the package manager for the open agent-skills ecosystem. Skills are modular packages that extend agent capabilities with specialized knowledge, workflows, and tools.
 
-**Perintah utama:**
-- `npx skills find [query] [--owner <owner>]` — Cari skill secara interaktif atau berdasarkan kata kunci, bisa dibatasi ke satu pemilik GitHub
-- `npx skills add <package>` — Pasang skill dari GitHub atau sumber lain
-- `npx skills update` — Update semua skill yang sudah terpasang
+**Key commands:**
+- `npx skills find [query] [--owner <owner>]` — Search for skills interactively or by keyword, optionally scoped to one GitHub owner
+- `npx skills add <package>` — Install a skill from GitHub or another source
+- `npx skills update` — Update all installed skills
 
-**Jelajahi skill di:** https://skills.sh/
+**Browse skills at:** https://skills.sh/
 
-## Cara membantu user menemukan skill
+## How to help users find skills
 
-### Langkah 1: Pahami kebutuhannya
-Saat user minta bantuan, kenali dulu:
-1. Bidangnya (misalnya React, testing, desain, deployment)
-2. Tugas spesifiknya (misalnya nulis test, bikin animasi, review PR)
-3. Apakah tugas ini cukup umum sehingga kemungkinan sudah ada skill-nya
+### Step 1: Understand what they need
+When a user asks for help, first identify:
+1. The domain (for example React, testing, design, deployment)
+2. The specific task (for example writing tests, creating animations, reviewing PRs)
+3. Whether this is a common enough task that a skill likely exists
 
-### Langkah 2: Cek leaderboard dulu
-Sebelum menjalankan pencarian CLI, cek leaderboard di https://skills.sh/ untuk melihat apakah sudah ada skill terkenal untuk bidang itu. Leaderboard mengurutkan skill berdasarkan total install, jadi yang muncul adalah yang paling populer dan paling teruji.
+### Step 2: Check the leaderboard first
+Before running a CLI search, check the leaderboard at https://skills.sh/ to see if a well-known skill already exists for that domain. The leaderboard ranks skills by total installs, so the ones that appear are the most popular and most battle-tested.
 
-Contoh skill teratas untuk web development:
-- `vercel-labs/agent-skills` — React, Next.js, web design (100K+ install tiap skill)
-- `anthropics/skills` — Desain frontend, pemrosesan dokumen (100K+ install)
+Top skills for web development, for example:
+- `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
+- `anthropics/skills` — Frontend design, document processing (100K+ installs)
 
-### Langkah 3: Cari skill
-Kalau leaderboard belum mencakup kebutuhan user, jalankan pencarian:
+### Step 3: Search for skills
+If the leaderboard does not cover the user's need, run a search:
 
 ```
 npx skills find [query] [--owner <owner>]
 ```
 
-Contoh:
-- User: "gimana caranya bikin aplikasi React-ku lebih cepat?" → `npx skills find react performance`
-- User: "bisa bantu review PR?" → `npx skills find pr review`
-- User: "aku butuh bikin changelog" → `npx skills find changelog`
+Examples:
+- User: "how do I make my React app faster?" → `npx skills find react performance`
+- User: "can you help me review PRs?" → `npx skills find pr review`
+- User: "I need to create a changelog" → `npx skills find changelog`
 
-### Langkah 4: Verifikasi kualitas sebelum merekomendasikan
-**Jangan rekomendasikan skill hanya berdasarkan hasil pencarian.** Selalu verifikasi:
-1. **Jumlah install** — Utamakan skill dengan 1K+ install. Hati-hati dengan yang di bawah 100.
-2. **Reputasi sumber** — Sumber resmi (`vercel-labs`, `anthropics`, `microsoft`) lebih terpercaya daripada pembuat yang tidak dikenal.
-3. **Bintang GitHub** — Cek repo sumbernya. Skill dari repo dengan bintang di bawah 100 harus disikapi dengan skeptis.
-4. **Isi skill** — Baca SKILL.md-nya dulu sebelum memasang. Jangan pasang skill yang isinya tidak jelas atau meminta hal yang tidak terkait dengan tugasnya.
+### Step 4: Verify quality before recommending
+**Do not recommend a skill based solely on search results.** Always verify:
+1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
+2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
+3. **GitHub stars** — Check the source repository. A skill from a repo with under 100 stars should be treated with skepticism.
+4. **Skill contents** — Read its SKILL.md first before installing. Do not install a skill whose contents are unclear or that asks for things unrelated to the task.
 
-### Langkah 5: Tampilkan pilihan ke user
-Saat menemukan skill yang relevan, tampilkan ke user:
-1. Nama skill dan apa kegunaannya
-2. Jumlah install dan sumbernya
-3. Perintah install yang bisa dijalankan
-4. Link untuk mempelajari lebih lanjut di skills.sh
+### Step 5: Present options to the user
+When you find relevant skills, present them to the user with:
+1. The skill name and what it does
+2. The install count and source
+3. The install command they can run
+4. A link to learn more at skills.sh
 
-Contoh jawaban:
+Example response:
 ```
-Aku menemukan skill yang mungkin membantu! Skill "react-best-practices"
-berisi panduan optimasi performa React dan Next.js dari Vercel Engineering.
-(185K install)
+I found a skill that might help! The "react-best-practices" skill provides
+React and Next.js performance optimization guidelines from Vercel Engineering.
+(185K installs)
 
-Untuk memasangnya:
+To install it:
 
 npx skills add vercel-labs/agent-skills@react-best-practices
 
-Pelajari lebih lanjut: https://skills.sh/vercel-labs/agent-skills/react-best-practices
+Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
 ```
 
-### Langkah 6: Tawarkan untuk memasang
-Kalau user mau lanjut, kamu bisa memasangkan skill itu untuk mereka:
+### Step 6: Offer to install
+If the user wants to proceed, you can install the skill for them:
 
 ```
 npx skills add <owner/repo@skill> -g -y
 ```
 
-Flag `-g` memasang secara global (level user) dan `-y` melewati konfirmasi.
+The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
 
-**Aturan:** Jangan memasang apa pun tanpa persetujuan user. Tampilkan dulu nama skill, sumber, dan perintahnya, tunggu user setuju, baru pasang.
+**Rule:** Do not install anything without the user's approval. Show the skill name, source, and command first, wait for the user to agree, then install.
 
-## Kategori skill yang umum
+## Common skill categories
 
-| Kategori | Contoh kata kunci |
+| Category | Example keywords |
 |----------|-------------------|
 | Web Development | react, nextjs, typescript, css, tailwind |
 | Testing | testing, jest, playwright, e2e |
 | DevOps | deploy, docker, kubernetes, ci-cd |
-| Dokumentasi | docs, readme, changelog, api-docs |
-| Kualitas Kode | review, lint, refactor, best-practices |
-| Desain | ui, ux, design-system, accessibility |
-| Produktivitas | workflow, automation, git |
+| Documentation | docs, readme, changelog, api-docs |
+| Code Quality | review, lint, refactor, best-practices |
+| Design | ui, ux, design-system, accessibility |
+| Productivity | workflow, automation, git |
 
-## Tips pencarian yang efektif
-1. **Pakai kata kunci spesifik:** "react testing" lebih baik daripada cuma "testing".
-2. **Coba istilah lain:** Kalau "deploy" tidak ketemu, coba "deployment" atau "ci-cd".
-3. **Cek sumber populer:** Banyak skill berasal dari `vercel-labs/agent-skills` atau `ComposioHQ/awesome-claude-skills`.
+## Tips for effective searches
+1. **Use specific keywords:** "react testing" is better than just "testing".
+2. **Try alternative terms:** If "deploy" finds nothing, try "deployment" or "ci-cd".
+3. **Check popular sources:** Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`.
 
-## Contoh pencarian dalam Bahasa Indonesia
+## Example searches in Indonesian
 
-User sering bertanya dalam Bahasa Indonesia — terjemahkan dulu ke kata kunci Inggris sebelum mencari, karena kebanyakan skill ditulis dalam bahasa Inggris:
+Users often ask in Indonesian — translate their question into English keywords first before searching, because most skills are written in English:
 
-| User bilang (Indonesia) | Cari dengan |
+| User says (Indonesian) | Search with |
 |-------------------------|-------------|
 | "gimana bikin video dari gambar?" | `npx skills find image to video` |
 | "ada skill buat bikin animasi pendek?" | `npx skills find animation short film` |
@@ -124,26 +124,26 @@ User sering bertanya dalam Bahasa Indonesia — terjemahkan dulu ke kata kunci I
 | "bisa bantu potong video panjang jadi klip?" | `npx skills find video clip` |
 | "ada skill buat nulis naskah?" | `npx skills find script writing` |
 
-Jawaban ke user tetap dalam Bahasa Indonesia, tapi perintah `npx skills`-nya tetap dalam bahasa Inggris.
+Answers to the user stay in the user's language, but the `npx skills` commands stay in English.
 
-## Kategori tambahan untuk kreator video
-Selain kategori umum di atas, untuk kreator video dan animasi coba kata kunci ini:
+## Extra categories for video creators
+Besides the common categories above, for video and animation creators try these keywords:
 - video, animation, storyboard, prompt video
 - subtitle, transcription, caption
 - clip, short-form, vertical video
 - character, keyframe, diorama
 
-## Kalau tidak ada skill yang ditemukan
-Kalau tidak ada skill yang relevan:
-1. Akui bahwa tidak ada skill yang ditemukan.
-2. Tawarkan untuk membantu tugasnya langsung dengan kemampuan umum.
-3. Sarankan user bisa membuat skill sendiri dengan `npx skills init`.
+## When no skills are found
+If no relevant skills exist:
+1. Acknowledge that no existing skill was found.
+2. Offer to help with the task directly using general capabilities.
+3. Suggest the user could create their own skill with `npx skills init`.
 
-Contoh:
+Example:
 ```
-Aku sudah cari skill terkait "xyz" tapi tidak menemukan yang cocok.
-Aku tetap bisa bantu tugas ini langsung! Mau lanjut?
+I searched for skills related to "xyz" but didn't find any matches.
+I can still help you with this task directly! Would you like me to proceed?
 
-Kalau ini hal yang sering kamu lakukan, kamu bisa buat skill sendiri:
+If this is something you do often, you could create your own skill:
 npx skills init my-xyz-skill
 ```

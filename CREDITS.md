@@ -1,13 +1,13 @@
-# Kredit
+# Credits
 
-## Sumber asli
+## Original source
 
-- **find-skills** dari vercel-labs/skills
+- **find-skills** from vercel-labs/skills
 - Repo: https://github.com/vercel-labs/skills/tree/main/skills/find-skills
-- File asli: `skills/find-skills/SKILL.md`
-- Pembuat: vercel-labs
-- Lisensi repo aslinya: lihat repo vercel-labs/skills
+- Original file: `skills/find-skills/SKILL.md`
+- Author: vercel-labs
+- Original repo license: see the vercel-labs/skills repo
 
-Versi di repo ini (`skill-finder`) ditulis bersih dalam Bahasa Indonesia berdasarkan alur skill aslinya — memahami kebutuhan, cek leaderboard skills.sh, cari dengan `npx skills find`, verifikasi kualitas (install, reputasi sumber, bintang GitHub), tampilkan pilihan, lalu pasang hanya setelah user setuju — bukan salinan mentah file aslinya.
+The version in this repo (`skill-finder`) is written cleanly in English based on the original skill's workflow — understand the need, check the skills.sh leaderboard, search with `npx skills find`, verify quality (installs, source reputation, GitHub stars), present options, then install only after the user agrees — not a raw copy of the original file.
 
-Skills CLI (`npx skills`) dan situs https://skills.sh/ adalah milik ekosistem skill agen yang dirujuk skill ini.
+The Skills CLI (`npx skills`) and the https://skills.sh/ site belong to the agent-skills ecosystem this skill refers to.

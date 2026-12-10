@@ -1,30 +1,30 @@
 # Skill Finder
 
-Skill untuk menemukan dan memasang skill agen lain.
+A skill for finding and installing other agent skills.
 
-Nama ini dipilih sebagai versi dari `find-skills` (vercel-labs/skills) — fungsinya sama: saat user bertanya "gimana caranya X" atau "ada skill buat X nggak", skill ini membantu mencari skill yang cocok, memverifikasi kualitasnya, lalu menawarkan untuk memasangnya.
+This name was chosen as the version of `find-skills` (vercel-labs/skills) — it works the same way: when the user asks "how do I do X" or "is there a skill for X", this skill helps find a matching skill, verify its quality, then offer to install it.
 
-## Cara kerja
+## How it works
 
-1. Pahami kebutuhan user — bidang dan tugas spesifiknya
-2. Cek leaderboard dulu di https://skills.sh/
-3. Cari dengan `npx skills find [query]`
-4. Verifikasi kualitas — jumlah install (utamakan 1K+), reputasi sumber, bintang GitHub, dan isi SKILL.md-nya
-5. Tampilkan pilihan ke user dengan nama, kegunaan, jumlah install, perintah install, dan link
-6. Pasang hanya setelah user setuju: `npx skills add <owner/repo@skill> -g -y`
+1. Understand the user's need — domain and specific task
+2. Check the leaderboard first at https://skills.sh/
+3. Search with `npx skills find [query]`
+4. Verify quality — install count (prefer 1K+), source reputation, GitHub stars, and the contents of its SKILL.md
+5. Present the options to the user with name, purpose, install count, install command, and link
+6. Install only after the user agrees: `npx skills add <owner/repo@skill> -g -y`
 
-## Perintah Skills CLI
+## Skills CLI commands
 
-- `npx skills find [query] [--owner <owner>]` — cari skill
-- `npx skills add <package>` — pasang skill
-- `npx skills update` — update semua skill
+- `npx skills find [query] [--owner <owner>]` — find a skill
+- `npx skills add <package>` — install a skill
+- `npx skills update` — update all skills
 
-Jelajahi skill di: https://skills.sh/
+Browse skills at: https://skills.sh/
 
-## Sumber
+## Source
 
-Lihat `CREDITS.md`. Versi ini ditulis bersih dalam Bahasa Indonesia berdasarkan `find-skills` dari vercel-labs/skills, bukan salinan mentah.
+See `CREDITS.md`. This version is written cleanly in English based on `find-skills` from vercel-labs/skills, not a raw copy.
 
-## Lisensi
+## License
 
-MIT — lihat `LICENSE`.
+MIT — see `LICENSE`.
