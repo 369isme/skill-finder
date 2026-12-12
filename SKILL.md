@@ -1,153 +1,212 @@
 ---
-name: 'skill-finder'
-description: 'Helps users find and install agent skills when they ask how to do something or look for a skill for a specific task. Use this skill when the user is looking for functionality that might already exist as an installable skill.'
+name: skill-finder
+description: 'Find, vet, and install agent skills matching a task. Use when a user asks how to do a common job, asks if a skill exists for a job, wants added agent capability, or wants tools, templates, or workflows for a domain.'
 ---
 
-# Finding the Right Skill Before Building Your Own
+# Skill Scout: Right Skill, Found Fast
 
-This skill helps you find and install skills from the open agent-skills ecosystem.
+Scout first, build last. A proven skill from a public catalog can
+save hours of fresh writing, and a bad skill can waste far more.
+Job here: turn a vague wish into a short, vetted shortlist, show
+clear options, and install only after an explicit yes.
 
-Original source: `find-skills` from vercel-labs/skills — see `CREDITS.md`. This version is written cleanly in English, following the same workflow.
+Credit for inspiration sits in `CREDITS.md`. Wording here is fresh.
 
-## Requests that should trigger a search
+## When scouting starts
 
-Use it when the user:
-- Asks "how do I do X" and X is a common task that might already have a skill
-- Says "find a skill for X" or "is there a skill for X"
-- Asks "can you help with X" and X is a specialized capability
-- Wants to extend the agent's capabilities
-- Wants to search for tools, templates, or workflows
-- Says they wish they had help in a specific domain (design, testing, deployment, and so on)
+- User asks "how do I do X" and X looks common enough for a skill.
+- User asks "find a skill for X" or "is skill X available".
+- User wants added capability for design, testing, deployment,
+  video, documents, or a similar domain.
+- User wants tools, templates, or workflows, not a one-off answer.
+- User plans a custom skill and wants a check for prior art first.
 
-## The package manager behind the catalogue
+Skip scouting for a trivial one-off job. A direct answer wins
+when search plus vetting would cost more effort vs doing a job.
 
-The Skills CLI (`npx skills`) is the package manager for the open agent-skills ecosystem. Skills are modular packages that extend agent capabilities with specialized knowledge, workflows, and tools.
+## Catalog and CLI in one view
 
-**Key commands:**
-- `npx skills find [query] [--owner <owner>]` — Search for skills interactively or by keyword, optionally scoped to one GitHub owner
-- `npx skills add <package>` — Install a skill from GitHub or another source
-- `npx skills update` — Update all installed skills
+Skills CLI is a package manager for public agent skills.
+Skills are modular bundles: guidance, workflow steps, and
+sometimes scripts or reference files.
 
-**Browse skills at:** https://skills.sh/
+Key commands:
 
-## Guiding a search from vague need to shortlist
+- `npx skills find [query] [--owner <owner>]`
+  Search by keyword, optionally scoped to one GitHub owner.
+- `npx skills add <package>`
+  Install a skill from GitHub or a similar source.
+- `npx skills update`
+  Refresh installed skills.
+- `npx skills init <name>`
+  Scaffold a fresh skill folder.
 
-### First, name the job in plain words
-When a user asks for help, first identify:
-1. The domain (for example React, testing, design, deployment)
-2. The specific task (for example writing tests, creating animations, reviewing PRs)
-3. Whether this is a common enough task that a skill likely exists
+Browse a ranked catalog at https://skills.sh/
 
-### Glance at the leaderboard before querying
-Before running a CLI search, check the leaderboard at https://skills.sh/ to see if a well-known skill already exists for that domain. The leaderboard ranks skills by total installs, so the ones that appear are the most popular and most battle-tested.
+## Workflow
 
-Top skills for web development, for example:
-- `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
-- `anthropics/skills` — Frontend design, document processing (100K+ installs)
+### 1. Name a job in plain words
 
-### Query with task words, not wishes
-If the leaderboard does not cover the user's need, run a search:
+Pin down three facts before any search:
 
-```
-npx skills find [query] [--owner <owner>]
-```
+1. Domain, for example React, testing, design, deployment.
+2. Exact task, for example writing tests or reviewing pull requests.
+3. Inputs and outputs, for example long video in, vertical clips out.
 
-Examples:
-- User: "how do I make my React app faster?" → `npx skills find react performance`
-- User: "can you help me review PRs?" → `npx skills find pr review`
-- User: "I need to create a changelog" → `npx skills find changelog`
+Write a one-line job sentence. Vague input gives vague candidates.
 
-### Vet installs, authors, and contents
-**Do not recommend a skill based solely on search results.** Always verify:
-1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
-2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
-3. **GitHub stars** — Check the source repository. A skill from a repo with under 100 stars should be treated with skepticism.
-4. **Skill contents** — Read its SKILL.md first before installing. Do not install a skill whose contents are unclear or that asks for things unrelated to the task.
+### 2. Glance at a leaderboard first
 
-### Show options the user can actually choose between
-When you find relevant skills, present them to the user with:
-1. The skill name and what it does
-2. The install count and source
-3. The install command they can run
-4. A link to learn more at skills.sh
+Open https://skills.sh/ and scan ranked skills for a matching
+domain. Rank reflects install volume, so top entries are popular
+and battle-tested. Well-known examples for web work include
+`vercel-labs/agent-skills` and `anthropics/skills`.
 
-Example response:
-```
-I found a skill that might help! The "react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
-(185K installs)
+A leaderboard hit still needs vetting. Popularity is a signal,
+not proof of fit or safety.
 
-To install it:
+### 3. Query with task words
 
-npx skills add vercel-labs/agent-skills@react-best-practices
+Run keyword search when a leaderboard scan leaves a gap:
 
-Learn more: https://skills.sh/vercel-labs/agent-skills/react-best-practices
+```bash
+npx skills find react performance
+npx skills find pr review
+npx skills find changelog
 ```
 
-### Install only after an explicit yes
-If the user wants to proceed, you can install the skill for them:
+Rules for query craft:
 
-```
+- Use specific pairs: "react testing" beats plain "testing".
+- Try synonyms on a miss: deploy, deployment, ci-cd.
+- Scope by owner when a trusted source is known:
+  `npx skills find design --owner anthropics`
+- Run two or three variants before calling a shelf empty.
+
+### 4. Vet every candidate
+
+Never recommend from search snippets alone. Check:
+
+1. Install count. Prefer 1K plus. Treat under 100 with caution.
+2. Source reputation. Official orgs such as `vercel-labs`,
+   `anthropics`, or `microsoft` carry more weight vs unknown names.
+3. GitHub stars and recent activity on a source repo.
+   Under 100 stars calls for extra skepticism.
+4. Full `SKILL.md` content. Read trigger, steps, scripts,
+   network calls, and approval gates before any install.
+5. License and credit file. Missing license is a flag, not a detail.
+6. Overlap with skills already installed. A duplicate with a
+   similar trigger causes confusion; prefer an update or a merge.
+
+Reject a candidate asking for secrets, broad file access, or
+actions unrelated to a stated job. Say why in plain words.
+
+### 5. Show a choosable shortlist
+
+Present two to four options max, each with:
+
+- Skill name and one-line purpose.
+- Install count, source owner, and star count if known.
+- Exact install command.
+- Catalog link, for example
+  https://skills.sh/vercel-labs/agent-skills/react-best-practices
+- Fit note: why a candidate matches a job sentence, plus risks.
+
+Rank options and name a top pick with reasons. Do not dump raw
+search output and call such a dump a recommendation.
+
+### 6. Install only after an explicit yes
+
+Wait for user approval naming a chosen skill. Approval for a
+search is not approval for an install.
+
+```bash
 npx skills add <owner/repo@skill> -g -y
 ```
 
-The `-g` flag installs globally (user-level) and `-y` skips confirmation prompts.
+Flag `-g` installs at user level. Flag `-y` skips prompts, so
+use `-y` only after approval covers a named package and scope.
 
-**Rule:** Do not install anything without the user's approval. Show the skill name, source, and command first, wait for the user to agree, then install.
+After install, verify: folder exists, `SKILL.md` parses,
+trigger description reads clearly, and a sample prompt fires
+a new skill as expected. Report a result with evidence.
 
-## Category map for everyday agent work
+### 7. Handle an empty shelf honestly
+
+When no fitting skill turns up:
+
+1. Say so plainly, naming queries already tried.
+2. Offer direct help using general capability.
+3. Offer a custom skill scaffold: `npx skills init my-skill`.
+4. Suggest skill-maker style drafting for a repeated routine.
+
+Never invent a skill name, install count, or catalog link.
+
+## Category map
 
 | Category | Example keywords |
-|----------|-------------------|
-| Web Development | react, nextjs, typescript, css, tailwind |
+|---|---|
+| Web development | react, nextjs, typescript, css, tailwind |
 | Testing | testing, jest, playwright, e2e |
 | DevOps | deploy, docker, kubernetes, ci-cd |
 | Documentation | docs, readme, changelog, api-docs |
-| Code Quality | review, lint, refactor, best-practices |
+| Code quality | review, lint, refactor, best-practices |
 | Design | ui, ux, design-system, accessibility |
 | Productivity | workflow, automation, git |
+| Video | animation, storyboard, subtitle, clip, caption |
 
-## Search phrases that return useful candidates
-1. **Use specific keywords:** "react testing" is better than just "testing".
-2. **Try alternative terms:** If "deploy" finds nothing, try "deployment" or "ci-cd".
-3. **Check popular sources:** Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`.
+## Indonesian requests, English queries
 
-## Translating Indonesian requests into search terms
+Catalog text is mostly English. Translate a request into English
+keywords first, run a search, and answer in a user language.
 
-Users often ask in Indonesian — translate their question into English keywords first before searching, because most skills are written in English:
+| User phrasing in Indonesian | Search keywords |
+|---|---|
+| gimana bikin video dari gambar | image to video |
+| ada skill buat animasi pendek | animation short film |
+| cari skill subtitle otomatis | subtitle transcription |
+| potong video panjang jadi klip | video clip |
+| ada skill buat nulis naskah | script writing |
 
-| User says (Indonesian) | Search with |
-|-------------------------|-------------|
-| "gimana bikin video dari gambar?" | `npx skills find image to video` |
-| "ada skill buat bikin animasi pendek?" | `npx skills find animation short film` |
-| "cari skill buat subtitle otomatis" | `npx skills find subtitle transcription` |
-| "bisa bantu potong video panjang jadi klip?" | `npx skills find video clip` |
-| "ada skill buat nulis naskah?" | `npx skills find script writing` |
+Commands stay in English. Explanations follow user language.
 
-Answers to the user stay in the user's language, but the `npx skills` commands stay in English.
+## Extra ground for video creators
 
-## Extra hunting ground for video creators
-Besides the common categories above, for video and animation creators try these keywords:
-- video, animation, storyboard, prompt video
-- subtitle, transcription, caption
-- clip, short-form, vertical video
-- character, keyframe, diorama
+Try: video, animation, storyboard, prompt video, subtitle,
+transcription, caption, clip, short-form, vertical video,
+character, keyframe, diorama. Pair a format word with a job
+word, for example "vertical clip captions".
 
-## When the shelf comes up empty
-If no relevant skills exist:
-1. Acknowledge that no existing skill was found.
-2. Offer to help with the task directly using general capabilities.
-3. Suggest the user could create their own skill with `npx skills init`.
+## Curated catalog browsing
 
-Example:
+For broad browsing by category, consult
+`references/skill-catalog.md` when present in a local install.
+Catalog browsing plus live search is one function; do not split
+such work into a duplicate skill. Note honestly when a reference
+file is absent from a given package.
+
+## Guardrails
+
+- No install without explicit approval for a named package.
+- No recommendation from snippets alone; read full content first.
+- No invented counts, stars, links, or license claims.
+- No silent replacement of a working local skill; propose a merge.
+- Flag scripts, network calls, and credential requests up front.
+- Keep rate and volume human-scale during catalog checks.
+- A rate limit or block is a hard stop; report it plainly.
+
+## Output format
+
+```markdown
+Job sentence: <one line>
+Queries tried: <list>
+Top pick: <name> — <fit reason>
+Options:
+1. <name> | <purpose> | <installs> | <source>
+   Install: npx skills add <owner/repo@skill>
+   Link: <catalog url>
+   Risks: <notes or none found>
+Next step: awaiting approval to install <name>, or direct help
 ```
-I searched for skills related to "xyz" but didn't find any matches.
-I can still help you with this task directly! Would you like me to proceed?
 
-If this is something you do often, you could create your own skill:
-npx skills init my-xyz-skill
-```
-
-## Browsing the curated catalogue alongside live search
-
-For browsing a large curated catalog by category and comparing candidates before installing, use `references/skill-catalog.md`. This extends this skill instead of creating a duplicate catalog skill, because finding and choosing skills is the same function.
+Close with a clear choice for a user, not a wall of raw results.

@@ -1,30 +1,44 @@
-# Skill Finder
+# Skill Scout: Right Skill, Found Fast
 
-A skill for finding and installing other agent skills.
+Find a proven agent skill before writing a fresh one. Scout a
+public catalog, vet candidates on installs, source, stars, and
+full content, show a short ranked list, and install only after
+an explicit yes.
 
-This name was chosen as the version of `find-skills` (vercel-labs/skills) — it works the same way: when the user asks "how do I do X" or "is there a skill for X", this skill helps find a matching skill, verify its quality, then offer to install it.
+## How to use
 
-## How it works
+1. Install a folder as a skill, or paste `SKILL.md` into a chat.
+2. Describe a job in plain words, in English or Indonesian.
+3. Review a shortlist with install counts and fit notes.
+4. Approve a named package before any install runs.
+5. Verify a fresh install with a sample prompt.
 
-1. Understand the user's need — domain and specific task
-2. Check the leaderboard first at https://skills.sh/
-3. Search with `npx skills find [query]`
-4. Verify quality — install count (prefer 1K+), source reputation, GitHub stars, and the contents of its SKILL.md
-5. Present the options to the user with name, purpose, install count, install command, and link
-6. Install only after the user agrees: `npx skills add <owner/repo@skill> -g -y`
+Example prompt: "Find a skill for cutting long video into
+vertical clips with captions, vet options, and show install
+commands. Do not install yet."
 
-## Skills CLI commands
+## Main functions
 
-- `npx skills find [query] [--owner <owner>]` — find a skill
-- `npx skills add <package>` — install a skill
-- `npx skills update` — update all skills
+- Leaderboard scan at https://skills.sh/ before keyword search.
+- Keyword search via `npx skills find`, scoped by owner if useful.
+- Quality vetting: installs, source reputation, stars, full
+  `SKILL.md` reading, license, overlap with installed skills.
+- Ranked shortlist with exact install commands and catalog links.
+- Install via `npx skills add <owner/repo@skill> -g -y` after yes.
+- Indonesian request translation into English search keywords.
+- Category map plus video-creator keyword ground.
+- Empty-shelf path: direct help or `npx skills init` scaffold.
+- Update path via `npx skills update`.
 
-Browse skills at: https://skills.sh/
+## Honest limits
 
-## Source
+- Catalog and CLI are external tools; offline use cannot scout.
+- Install counts and stars shift over time; recheck live values.
+- Popularity signals fit only loosely; reading content is mandatory.
+- A reference catalog file may be absent from a given package.
+- No install happens without explicit user approval, by design.
 
-See `CREDITS.md`. This version is written cleanly in English based on `find-skills` from vercel-labs/skills, not a raw copy.
+## Source and license
 
-## License
-
-MIT — see `LICENSE`.
+See `CREDITS.md` for inspiration credit. Package license: MIT,
+see `LICENSE` in a repo root when present.
